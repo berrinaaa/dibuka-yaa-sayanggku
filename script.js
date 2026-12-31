@@ -32,7 +32,6 @@ const s3Salutation = document.getElementById("s3Salutation");
 const s3Divider = document.getElementById("s3Divider");
 const s3Para1 = document.getElementById("s3Para1");
 const s3Para2 = document.getElementById("s3Para2");
-const s3Para3 = document.getElementById("s3Para3");
 const s3SignatureWrap = document.getElementById("s3SignatureWrap");
 const s3Signature = document.getElementById("s3Signature");
 const readAgainBtn = document.getElementById("readAgainBtn");
@@ -50,12 +49,10 @@ let typingRunId = 0;
 const FINAL_LETTER_CONTENT = {
   salutation: "Happy New Year, My Favorite Person!",
   para1:
-    "Terima kasih sudah hadir dan menemani perjalanan sepanjang tahun 2026 ini. Setiap langkah, cerita sederhana, dan tawa yang terbagi membuat tahun ini terasa jauh lebih hangat dan berarti.",
+    "haii sayangg, selamat tahun 2027 yaa, semoga tahun ini jadi tahun dimana kita bisa jadi lebii baik lagi, terimakasih ya sayang sudah menemani aku selama ini, jangan perna bosan yaa sayang?, aku bakal jadiin tahun ini, tahun yang berharga untuk aku dan kita, kita sama sama berjuang ya sayang, semoga tahun ini, banyak hal bahagia yang datang ke kamu dan hubungan ini ya sayangku, sekali terimakasih karena sudah memilihku di banyak nya orang orang yang ingin kamu, i love uu so much mbulll🤍",
   para2:
-    "Dari momen pertama yang manis sampai hari-hari paling spontan dan tak terduga, semua kenangan kecil itu selalu punya tempat istimewa. Terima kasih untuk hal-hal kecil, perhatian tulus, dan kesabaran yang selalu bikin nyaman.",
-  para3:
-    "Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, dan mimpi yang satu per satu terwujud. Mari kita buka lembaran baru ini dengan senyum dan cerita yang lebih indah lagi.",
-  signature: "Always yours",
+    "stay with me ya sayangg, aku bakal jaga hubungan ini, dan kamu sangat layak diperjuangkan dan dicintai lembut.",
+  signature: "ola",
 };
 
 // ===== BACKGROUND MUSIC: FADE IN & FADE OUT =====
@@ -448,12 +445,11 @@ function resetFinalLetterText() {
   s3Salutation.textContent = "";
   s3Para1.textContent = "";
   s3Para2.textContent = "";
-  s3Para3.textContent = "";
   s3Signature.textContent = "";
   s3Divider.classList.remove("show");
   s3SignatureWrap.classList.remove("show");
 
-  [s3Salutation, s3Para1, s3Para2, s3Para3, s3Signature].forEach((el) => {
+  [s3Salutation, s3Para1, s3Para2, s3Signature].forEach((el) => {
     el.classList.remove("typing-cursor");
   });
 }
@@ -511,13 +507,9 @@ async function startFinalLetterTyping() {
   if (!ok3) return;
   await new Promise((r) => setTimeout(r, 320));
 
-  const ok4 = await typeText(s3Para3, FINAL_LETTER_CONTENT.para3, 30, currentRun);
-  if (!ok4) return;
-  await new Promise((r) => setTimeout(r, 360));
-
   s3SignatureWrap.classList.add("show");
-  const ok5 = await typeText(s3Signature, FINAL_LETTER_CONTENT.signature, 58, currentRun);
-  if (!ok5) return;
+  const ok4 = await typeText(s3Signature, FINAL_LETTER_CONTENT.signature, 58, currentRun);
+  if (!ok4) return;
 
   playConfettiChimeSound();
   spawnConfetti(s3ConfettiLayer, ["#F7DAD9", "#FBF2C0", "#FFF8E7", "#6F4E37"], 56);
